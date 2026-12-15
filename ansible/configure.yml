@@ -1,0 +1,45 @@
+---
+- name: Configure application servers
+  hosts: application
+  become: true
+  gather_facts: true
+
+  tasks:
+    - name: Install Docker and required packages
+      ansible.builtin.dnf:
+        name:
+          - docker
+          - curl
+        state: present
+
+    - name: Enable and start Docker
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+
+    - name: Create application directory
+      ansible.builtin.file:
+        path: /opt/employee-app
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Verify Docker installation
+      ansible.builtin.command: docker --version
+      register: docker_version
+      changed_when: false
+
+    - name: Display Docker version
+      ansible.builtin.debug:
+        var: docker_version.stdout
+
+    - name: Verify application health
+      ansible.builtin.uri:
+        url: http://127.0.0.1:5000/health
+        status_code: 200
+      register: health
+      retries: 10
+      delay: 5
+      until: health.status | default(0) == 200

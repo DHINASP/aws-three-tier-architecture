@@ -26,3 +26,19 @@ variable "enable_rds" {
   type        = bool
   default     = false
 }
+variable "enable_compute" {
+  description = "Enable paid ALB and EC2 infrastructure"
+  type        = bool
+  default     = false
+}
+variable "enable_monitoring" {
+  description = "Enable CloudWatch alarms and SNS"
+  type        = bool
+  default     = false
+}
+
+variable "alert_email" {
+  description = "Optional SNS notification email"
+  type        = string
+  default     = ""
+}
