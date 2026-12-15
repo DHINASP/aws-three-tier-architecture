@@ -1,0 +1,46 @@
+name: Application CI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Build Docker image
+        run: docker build -t employee-app:latest ./application
+
+      - name: Start container
+        run: |
+          docker run -d \
+            --name employee-app \
+            -p 127.0.0.1:5000:5000 \
+            employee-app:latest
+
+      - name: Test health endpoint
+        run: |
+          curl --fail --retry 15 \
+            --retry-connrefused \
+            --retry-delay 2 \
+            http://127.0.0.1:5000/health
+
+      - name: Test application
+        run: curl --fail http://127.0.0.1:5000/
+
+      - name: Display container logs
+        if: always()
+        run: docker logs employee-app
+
+      - name: Cleanup
+        if: always()
+        run: docker rm -f employee-app

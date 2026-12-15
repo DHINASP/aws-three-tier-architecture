@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Employee Management</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 40px;
+            color: #1e293b;
+        }
+
+        h1 { color: #0f172a; }
+
+        .container {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px #ddd;
+            overflow-x: auto;
+        }
+
+        input {
+            padding: 10px;
+            margin: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete { background: #dc2626; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            text-align: left;
+        }
+
+        th {
+            background: #0f172a;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Employee Management System</h1>
+
+    <p>AWS Three-Tier Architecture | DevOps Project</p>
+
+    <div class="container">
+        <h2>Add Employee</h2>
+
+        <form action="/add" method="POST">
+            <input name="name" placeholder="Employee Name"
+                   maxlength="100" required>
+
+            <input name="department" placeholder="Department"
+                   maxlength="100" required>
+
+            <input type="email" name="email"
+                   placeholder="Email Address"
+                   maxlength="150" required>
+
+            <button type="submit">Add Employee</button>
+        </form>
+
+        <h2>Employee Records</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Employee Details</th>
+                <th>Action</th>
+            </tr>
+
+            {% for employee in employees %}
+            <tr>
+                <td>{{ employee.id }}</td>
+
+                <td>
+                    <form action="/update/{{ employee.id }}"
+                          method="POST">
+
+                        <input name="name"
+                               value="{{ employee.name }}"
+                               maxlength="100" required>
+
+                        <input name="department"
+                               value="{{ employee.department }}"
+                               maxlength="100" required>
+
+                        <input type="email" name="email"
+                               value="{{ employee.email }}"
+                               maxlength="150" required>
+
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+
+                <td>
+                    <form action="/delete/{{ employee.id }}"
+                          method="POST">
+                        <button class="delete">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <p>Developed by Dhinakaran S P</p>
+</body>
+</html>

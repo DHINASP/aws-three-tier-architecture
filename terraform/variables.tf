@@ -21,3 +21,8 @@ variable "enable_nat_gateway" {
   type        = bool
   default     = false
 }
+variable "enable_rds" {
+  description = "Enable paid RDS database deployment"
+  type        = bool
+  default     = false
+}
